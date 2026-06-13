@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UtensilsCrossed, ClipboardList, LayoutGrid, ChefHat, BarChart3, LogOut, Star, Settings, Menu, X } from "lucide-react";
+import { UtensilsCrossed, ClipboardList, LayoutGrid, ChefHat, BarChart3, LogOut, Star, Settings, Menu, X, Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import MenuManagement from "./MenuManagement";
@@ -8,12 +8,14 @@ import OrderBilling from "./OrderBilling";
 import SalesReports from "./SalesReports";
 import FavouriteOrders from "./FavouriteOrders";
 import PrinterSettings from "./PrinterSettings";
+import InventoryManagement from "./InventoryManagement";
 
 const tabs = [
   { id: "favourites", label: "Quick Orders", icon: Star },
   { id: "orders", label: "Orders", icon: ClipboardList },
   { id: "tables", label: "Tables", icon: LayoutGrid },
   { id: "menu", label: "Menu", icon: ChefHat },
+  { id: "inventory", label: "Inventory", icon: Package },
   { id: "reports", label: "Reports", icon: BarChart3 },
   { id: "settings", label: "Settings", icon: Settings },
 ] as const;
@@ -144,6 +146,7 @@ const POSLayout = ({ onSignOut }: POSLayoutProps) => {
         {activeTab === "orders" && <OrderBilling />}
         {activeTab === "tables" && <TableTracking />}
         {activeTab === "menu" && <MenuManagement />}
+        {activeTab === "inventory" && <InventoryManagement />}
         {activeTab === "reports" && <SalesReports />}
         {activeTab === "settings" && <PrinterSettings />}
       </main>
